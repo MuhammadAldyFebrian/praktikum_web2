@@ -1,0 +1,46 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+         Schema::table('mahasiswa', function (Blueprint $table) {
+
+             $table->dropColumn('jurusan');
+
+        });
+
+        Schema::table('mahasiswa', function (Blueprint $table) {
+
+            $table->foreignId('jurusan_id')
+              ->after('alamat')
+              ->constrained('jurusan')
+              ->cascadeOnUpdate()
+              ->restrictOnDelete();
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('mahasiswa', function (Blueprint $table) {
+
+            $table->dropForeign(['jurusan_id']);
+
+            $table->dropColumn('jurusan_id');
+
+            $table->string('jurusan');
+
+        });
+    }
+};

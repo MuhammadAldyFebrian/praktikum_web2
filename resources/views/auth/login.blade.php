@@ -4,22 +4,33 @@
 
 @section('content')
 
-<div class="row justify-content-center">
+<div class="row justify-content-center align-items-center min-vh-100">
 
     <div class="col-md-5">
 
-        <div class="card shadow">
+        <div class="card auth-card shadow">
 
-            <div class="card-header bg-primary text-white text-center">
+            <div class="auth-header text-center">
 
-                <h4>Login</h4>
+                <i class="bi bi-person-circle display-4"></i>
+
+                <h3 class="mt-2 mb-0">
+
+                    Login
+
+                </h3>
+
+                <small>
+
+                    Silakan masuk ke akun Anda
+
+                </small>
 
             </div>
 
-            <div class="card-body">
+            <div class="card-body p-4">
 
-                <form action="{{ route('login.process') }}"
-                      method="POST">
+                <form action="{{ route('login.process') }}" method="POST">
 
                     @csrf
 
@@ -31,26 +42,36 @@
 
                         </label>
 
-                        <input
-                            type="email"
-                            name="email"
-                            class="form-control @error('email') is-invalid @enderror"
-                            value="{{ old('email') }}"
-                            required>
+                        <div class="input-group">
 
-                        @error('email')
+                            <span class="input-group-text">
 
-                        <div class="invalid-feedback">
+                                <i class="bi bi-envelope-fill"></i>
 
-                            {{ $message }}
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                class="form-control @error('email') is-invalid @enderror"
+                                required>
+
+                            @error('email')
+
+                            <div class="invalid-feedback">
+
+                                {{ $message }}
+
+                            </div>
+
+                            @enderror
 
                         </div>
 
-                        @enderror
-
                     </div>
 
-                    <div class="mb-3">
+                    <div class="mb-4">
 
                         <label class="form-label">
 
@@ -58,25 +79,37 @@
 
                         </label>
 
-                        <input
-                            type="password"
-                            name="password"
-                            class="form-control @error('password') is-invalid @enderror"
-                            required>
+                        <div class="input-group">
 
-                        @error('password')
+                            <span class="input-group-text">
 
-                        <div class="invalid-feedback">
+                                <i class="bi bi-lock-fill"></i>
 
-                            {{ $message }}
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                class="form-control @error('password') is-invalid @enderror"
+                                required>
+
+                            @error('password')
+
+                            <div class="invalid-feedback">
+
+                                {{ $message }}
+
+                            </div>
+
+                            @enderror
 
                         </div>
 
-                        @enderror
-
                     </div>
 
-                    <button class="btn btn-primary w-100">
+                    <button class="btn btn-primary w-100 auth-btn">
+
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
 
                         Login
 
@@ -92,7 +125,7 @@
 
                     <a href="{{ route('register') }}">
 
-                        Register
+                        Daftar Sekarang
 
                     </a>
 

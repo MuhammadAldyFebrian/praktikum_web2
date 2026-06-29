@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\NilaiController;
 
@@ -37,9 +38,20 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // Dashboard
+    /*
+    |--------------------------------------------------------------------------
+    | Dashboard
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/', [HomeController::class, 'index'])
         ->name('home');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Profile
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/profile', [AuthController::class, 'profile'])
         ->name('profile');
@@ -53,18 +65,46 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile/photo', [AuthController::class, 'deletePhoto'])
         ->name('profile.photo.delete');
 
-    // Logout
+    /*
+    |--------------------------------------------------------------------------
+    | Logout
+    |--------------------------------------------------------------------------
+    */
+
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
     /*
-    |---------------------------------------------------
-    | Akan kita buat nanti
-    |---------------------------------------------------
+    |--------------------------------------------------------------------------
+    | Mahasiswa
+    |--------------------------------------------------------------------------
     */
 
-    // Profile
-    // Mahasiswa
-    // Nilai
+    Route::resource('mahasiswa', MahasiswaController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Jurusan
+    |--------------------------------------------------------------------------
+    */
+
+    // Route::resource('jurusan', JurusanController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Nilai
+    |--------------------------------------------------------------------------
+    */
+
+    Route::resource('nilai', NilaiController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | AJAX Mata Kuliah Berdasarkan Jurusan
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/mata-kuliah/{jurusan}', [NilaiController::class, 'getMataKuliah'])
+        ->name('nilai.get-mata-kuliah');
 
 });

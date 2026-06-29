@@ -17,11 +17,13 @@ return new class extends Migration
 
             $table->foreignId('mahasiswa_id')
                 ->constrained('mahasiswa')
+                ->cascadeOnUpdate()
                 ->cascadeOnDelete();
 
-            $table->string('mata_kuliah', 100);
-
-            $table->unsignedTinyInteger('semester');
+            $table->foreignId('mata_kuliah_id')
+                ->constrained('mata_kuliah')
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
 
             $table->decimal('nilai', 5, 2);
 
@@ -35,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('nilai');
+       Schema::dropIfExists('nilai');
     }
 };

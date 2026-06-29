@@ -73,8 +73,8 @@
 
                 <li class="nav-item">
 
-                    <a class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active fw-bold' : '' }}"
-                       href="#">
+                    <a  class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active' : '' }}"
+                        href="{{ route('mahasiswa.index') }}">
 
                         <i class="bi bi-people me-1"></i>
 
@@ -87,7 +87,7 @@
                 <li class="nav-item">
 
                     <a class="nav-link {{ request()->routeIs('nilai.*') ? 'active fw-bold' : '' }}"
-                       href="#">
+                       href="{{ route('nilai.index') }}">
 
                         <i class="bi bi-journal-check me-1"></i>
 

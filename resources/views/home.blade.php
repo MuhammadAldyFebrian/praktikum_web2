@@ -8,65 +8,34 @@
 
     <div class="col-lg-12">
 
-        <div class="card border-0 shadow-sm dashboard-header">
+        <div class="card border-0 shadow dashboard-header text-white">
 
-            <div class="card-body p-4">
+            <div class="card-body p-5">
 
-                <h2 class="fw-bold mb-2">
-
-                    👋 Selamat Datang,
-                    {{ Auth::user()->name }}
-
-                </h2>
-
-                <p class="text-muted mb-2">
-
-                    Senang melihat Anda kembali.
-
-                </p>
-
-                <h6 id="clock"
-                    class="text-primary fw-semibold">
-
-                </h6>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<div class="row g-4">
-
-    <div class="col-lg-4">
-
-        <div class="card dashboard-card border-0 shadow-sm">
-
-            <div class="card-body">
-
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
 
                     <div>
 
-                        <small class="text-muted">
+                        <h2 class="fw-bold mb-2">
 
-                            Mahasiswa
-
-                        </small>
-
-                        <h2 class="fw-bold mt-2">
-
-                            {{ $jumlahMahasiswa }}
+                            <span id="greeting"></span>,
+                            {{ Auth::user()->name }}
 
                         </h2>
 
+                        <p class="mb-1 opacity-75">
+
+                            Selamat datang di Sistem Informasi Akademik
+
+                        </p>
+
+                        <h6 id="clock" class="fw-semibold mb-0"></h6>
+
                     </div>
 
-                    <div class="dashboard-icon bg-primary">
+                    <div class="text-center">
 
-                        <i class="bi bi-mortarboard-fill"></i>
+                        <i class="bi bi-mortarboard-fill display-1 opacity-50"></i>
 
                     </div>
 
@@ -78,9 +47,14 @@
 
     </div>
 
+</div>
+
+
+<div class="row g-4">
+
     <div class="col-lg-4">
 
-        <div class="card dashboard-card border-0 shadow-sm">
+        <div class="card border-0 shadow dashboard-card h-100">
 
             <div class="card-body">
 
@@ -90,15 +64,64 @@
 
                         <small class="text-muted">
 
-                            Nilai
+                            Total Mahasiswa
 
                         </small>
 
-                        <h2 class="fw-bold mt-2">
+                        <h1 class="fw-bold text-primary">
+
+                            {{ $jumlahMahasiswa }}
+
+                        </h1>
+
+                    </div>
+
+                    <div class="dashboard-icon bg-primary">
+
+                        <i class="bi bi-people-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer bg-transparent border-0">
+
+                <a href="{{ route('mahasiswa.index') }}"
+                    class="text-decoration-none">
+
+                    Lihat Detail →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow dashboard-card h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Total Nilai
+
+                        </small>
+
+                        <h1 class="fw-bold text-success">
 
                             {{ $jumlahNilai }}
 
-                        </h2>
+                        </h1>
 
                     </div>
 
@@ -112,13 +135,24 @@
 
             </div>
 
+            <div class="card-footer bg-transparent border-0">
+
+                <a href="{{ route('nilai.index') }}"
+                    class="text-decoration-none">
+
+                    Lihat Detail →
+
+                </a>
+
+            </div>
+
         </div>
 
     </div>
 
     <div class="col-lg-4">
 
-        <div class="card dashboard-card border-0 shadow-sm">
+        <div class="card border-0 shadow dashboard-card h-100">
 
             <div class="card-body">
 
@@ -128,21 +162,110 @@
 
                         <small class="text-muted">
 
-                            User
+                            Total User
 
                         </small>
 
-                        <h2 class="fw-bold mt-2">
+                        <h1 class="fw-bold text-warning">
 
                             {{ $jumlahUser }}
 
-                        </h2>
+                        </h1>
 
                     </div>
 
                     <div class="dashboard-icon bg-warning">
 
-                        <i class="bi bi-person-fill"></i>
+                        <i class="bi bi-person-circle"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer bg-transparent border-0">
+
+                <a href="{{ route('profile') }}"
+                    class="text-decoration-none">
+
+                    Lihat Profil →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row mt-4">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow">
+
+            <div class="card-header bg-white">
+
+                <h5 class="mb-0">
+
+                    <i class="bi bi-lightning-charge-fill text-warning me-2"></i>
+
+                    Menu Cepat
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row text-center">
+
+                    <div class="col-md-4">
+
+                        <a href="{{ route('mahasiswa.index') }}"
+                            class="btn btn-outline-primary w-100 py-3">
+
+                            <i class="bi bi-people-fill fs-2"></i>
+
+                            <br>
+
+                            Mahasiswa
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a href="{{ route('nilai.index') }}"
+                            class="btn btn-outline-success w-100 py-3">
+
+                            <i class="bi bi-journal-check fs-2"></i>
+
+                            <br>
+
+                            Nilai
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a href="{{ route('profile') }}"
+                            class="btn btn-outline-warning w-100 py-3">
+
+                            <i class="bi bi-person-circle fs-2"></i>
+
+                            <br>
+
+                            Profil
+
+                        </a>
 
                     </div>
 
@@ -154,21 +277,17 @@
 
     </div>
 
-</div>
+    <div class="col-lg-4">
 
-<div class="row mt-4">
-
-    <div class="col-lg-12">
-
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow h-100">
 
             <div class="card-header bg-white">
 
                 <h5 class="mb-0">
 
-                    <i class="bi bi-activity me-2"></i>
+                    <i class="bi bi-info-circle-fill text-primary me-2"></i>
 
-                    Aktivitas Sistem
+                    Informasi Sistem
 
                 </h5>
 
@@ -176,33 +295,49 @@
 
             <div class="card-body">
 
-                <ul class="list-group list-group-flush">
+                <table class="table table-borderless mb-0">
 
-                    <li class="list-group-item">
+                    <tr>
 
-                        ✅ Login berhasil
+                        <td>Framework</td>
 
-                    </li>
+                        <td>Laravel 12</td>
 
-                    <li class="list-group-item">
+                    </tr>
 
-                        ✅ Profile berhasil diperbarui
+                    <tr>
 
-                    </li>
+                        <td>Database</td>
 
-                    <li class="list-group-item">
+                        <td>MySQL</td>
 
-                        ✅ Password berhasil diperbarui
+                    </tr>
 
-                    </li>
+                    <tr>
 
-                    <li class="list-group-item">
+                        <td>Frontend</td>
 
-                        🚀 Selamat datang di Praktikum Web 2
+                        <td>Bootstrap 5</td>
 
-                    </li>
+                    </tr>
 
-                </ul>
+                    <tr>
+
+                        <td>Status</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Online
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </table>
 
             </div>
 

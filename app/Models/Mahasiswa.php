@@ -12,17 +12,28 @@ class Mahasiswa extends Model
     protected $table = 'mahasiswa';
 
     protected $fillable = [
+
         'nim',
+
         'nama',
-        'prodi',
-        'jurusan',
-        'angkatan',
+
+        'jenis_kelamin',
+
+        'tempat_lahir',
+
+        'tanggal_lahir',
+
+        'alamat',
+
+        'jurusan_id',
+
     ];
 
-    /**
-     * Relasi:
-     * Satu mahasiswa memiliki banyak nilai.
-     */
+    public function jurusan()
+    {
+        return $this->belongsTo(Jurusan::class);
+    }
+
     public function nilai()
     {
         return $this->hasMany(Nilai::class);

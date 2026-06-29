@@ -11,21 +11,28 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mahasiswa', function (Blueprint $table) {
+    Schema::create('mahasiswa', function (Blueprint $table) {
 
-            $table->id();
+        $table->id();
 
-            $table->string('nim', 20)->unique();
+        $table->string('nim',20)->unique();
 
-            $table->string('nama', 100);
+        $table->string('nama',100);
 
-            $table->string('prodi', 100);
+        $table->enum('jenis_kelamin',[
+            'Laki-laki',
+            'Perempuan'
+        ]);
 
-            $table->string('jurusan', 100);
+        $table->string('tempat_lahir',100);
 
-            $table->year('angkatan');
+        $table->date('tanggal_lahir');
 
-            $table->timestamps();
+        $table->text('alamat');
+
+        $table->string('jurusan',100);
+
+        $table->timestamps();
 
         });
     }

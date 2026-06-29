@@ -4,22 +4,33 @@
 
 @section('content')
 
-<div class="row justify-content-center">
+<div class="row justify-content-center align-items-center min-vh-100">
 
     <div class="col-md-6">
 
-        <div class="card shadow">
+        <div class="card auth-card shadow">
 
-            <div class="card-header bg-success text-white text-center">
+            <div class="auth-header-register text-center">
 
-                <h4>Register</h4>
+                <i class="bi bi-person-plus-fill display-4"></i>
+
+                <h3 class="mt-2 mb-0">
+
+                    Register
+
+                </h3>
+
+                <small>
+
+                    Buat akun baru
+
+                </small>
 
             </div>
 
-            <div class="card-body">
+            <div class="card-body p-4">
 
-                <form action="{{ route('register.store') }}"
-                      method="POST">
+                <form action="{{ route('register.store') }}" method="POST">
 
                     @csrf
 
@@ -39,9 +50,13 @@
                             required>
 
                         @error('name')
+
                         <div class="invalid-feedback">
+
                             {{ $message }}
+
                         </div>
+
                         @enderror
 
                     </div>
@@ -62,9 +77,13 @@
                             required>
 
                         @error('email')
+
                         <div class="invalid-feedback">
+
                             {{ $message }}
+
                         </div>
+
                         @enderror
 
                     </div>
@@ -84,9 +103,13 @@
                             required>
 
                         @error('password')
+
                         <div class="invalid-feedback">
+
                             {{ $message }}
+
                         </div>
+
                         @enderror
 
                     </div>
@@ -107,7 +130,9 @@
 
                     </div>
 
-                    <button class="btn btn-success w-100">
+                    <button class="btn btn-success w-100 auth-btn">
+
+                        <i class="bi bi-person-check-fill me-2"></i>
 
                         Register
 

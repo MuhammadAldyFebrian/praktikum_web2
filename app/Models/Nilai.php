@@ -13,17 +13,44 @@ class Nilai extends Model
 
     protected $fillable = [
         'mahasiswa_id',
-        'mata_kuliah',
-        'semester',
+        'mata_kuliah_id',
         'nilai',
     ];
 
-    /**
-     * Relasi:
-     * Satu nilai dimiliki satu mahasiswa.
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | Relasi
+    |--------------------------------------------------------------------------
+    */
+
     public function mahasiswa()
     {
         return $this->belongsTo(Mahasiswa::class);
+    }
+
+    public function mataKuliah()
+    {
+        return $this->belongsTo(MataKuliah::class);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Accessor
+    |--------------------------------------------------------------------------
+    */
+
+    public function getKlasifikasiAttribute()
+    {
+        if ($this->nilai >= 85) {
+            return 'A';
+        } elseif ($this->nilai >= 70) {
+            return 'B';
+        } elseif ($this->nilai >= 55) {
+            return 'C';
+        } elseif ($this->nilai >= 40) {
+            return 'D';
+        }
+
+        return 'E';
     }
 }

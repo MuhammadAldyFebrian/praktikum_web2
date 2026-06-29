@@ -39,6 +39,10 @@ body{
 
 .dashboard-header{
 
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+
+    color:#fff;
+
     border-radius:20px;
 
 }
@@ -54,6 +58,8 @@ body{
 .dashboard-card:hover{
 
     transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
 
 }
 
@@ -74,6 +80,36 @@ body{
     color:white;
 
     font-size:30px;
+
+}
+
+.dashboard-card .card-footer{
+
+    background:transparent;
+
+    border-top:1px solid #f0f0f0;
+
+}
+
+.dashboard-card .card-footer a{
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.dashboard-card h1{
+
+    font-size:42px;
+
+    margin-top:10px;
+
+}
+
+.dashboard-card small{
+
+    font-size:15px;
 
 }
 
@@ -264,5 +300,113 @@ height:140px;
 font-size:22px;
 
 }
+
+}
+
+/* ==========================================
+   LOGIN & REGISTER
+========================================== */
+
+body{
+
+    background:linear-gradient(135deg,#eef3ff,#f7f9fc);
+
+}
+
+.auth-card{
+
+    border:0;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    animation:fadeIn .5s ease;
+
+}
+
+.auth-header{
+
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+
+    color:#fff;
+
+    padding:35px;
+
+}
+
+.auth-header-register{
+
+    background:linear-gradient(135deg,#198754,#3bc97c);
+
+    color:#fff;
+
+    padding:35px;
+
+}
+
+.auth-header i,
+
+.auth-header-register i{
+
+    font-size:60px;
+
+}
+
+.auth-btn{
+
+    border-radius:12px;
+
+    padding:12px;
+
+    font-weight:600;
+
+}
+
+.input-group-text{
+
+    background:#fff;
+
+    border-right:0;
+
+}
+
+.input-group .form-control{
+
+    border-left:0;
+
+}
+
+.input-group .form-control:focus{
+
+    box-shadow:none;
+
+}
+
+.auth-card:hover{
+
+    transform:translateY(-5px);
+
+    transition:.3s;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
 
 }
