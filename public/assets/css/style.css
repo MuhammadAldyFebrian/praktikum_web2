@@ -1,0 +1,34 @@
+body{
+    background:#f5f7fa;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.card-header{
+    font-weight:600;
+}
+
+.navbar-brand{
+    font-weight:bold;
+}
+
+.table{
+    vertical-align:middle;
+}
+
+.btn{
+    border-radius:8px;
+}
+
+.form-control,
+.form-select{
+    border-radius:8px;
+}
+
+.dropdown-menu{
+    border:none;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
