@@ -32,3 +32,237 @@ body{
     border:none;
     box-shadow:0 0 15px rgba(0,0,0,.15);
 }
+
+/* ==============================
+   Dashboard
+============================== */
+
+.dashboard-header{
+
+    border-radius:20px;
+
+}
+
+.dashboard-card{
+
+    border-radius:18px;
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.dashboard-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:30px;
+
+}
+
+/* ======================================================
+   PROFILE PAGE
+====================================================== */
+
+.profile-card{
+
+    border:0;
+    border-radius:22px;
+
+    overflow:hidden;
+
+    transition:.3s;
+}
+
+.profile-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.profile-header{
+
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+
+    color:white;
+
+    padding:18px 25px;
+
+}
+
+.profile-avatar{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:6px solid white;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+
+    transition:.3s;
+
+}
+
+.profile-avatar:hover{
+
+    transform:scale(1.05);
+
+}
+
+.profile-name{
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.profile-email{
+
+    color:#6c757d;
+
+}
+
+.profile-info{
+
+    border-top:1px solid #ececec;
+
+    margin-top:20px;
+
+    padding-top:20px;
+
+}
+
+.info-title{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.profile-form label{
+
+    font-weight:600;
+
+    margin-bottom:6px;
+
+}
+
+.profile-form .form-control{
+
+    border-radius:12px;
+
+    padding:11px;
+
+}
+
+.profile-form .form-control:focus{
+
+    box-shadow:none;
+
+    border-color:#0d6efd;
+
+}
+
+.profile-btn{
+
+    border-radius:12px;
+
+    padding:10px 22px;
+
+    font-weight:600;
+
+}
+
+.security-card{
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+}
+
+.security-header{
+
+    background:linear-gradient(135deg,#ffc107,#ffb300);
+
+    color:#222;
+
+    padding:18px 25px;
+
+    font-weight:700;
+
+}
+
+.badge-online{
+
+    background:#198754;
+
+    color:white;
+
+    padding:7px 15px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+}
+
+.profile-detail{
+
+    font-size:14px;
+
+    color:#6c757d;
+
+}
+
+.profile-detail i{
+
+    width:22px;
+
+}
+
+@media(max-width:768px){
+
+.profile-avatar{
+
+width:140px;
+
+height:140px;
+
+}
+
+.profile-name{
+
+font-size:22px;
+
+}
+
+}

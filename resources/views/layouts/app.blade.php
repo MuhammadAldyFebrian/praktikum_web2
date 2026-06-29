@@ -5,191 +5,236 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>@yield('title','Praktikum Web 2')</title>
 
+    {{-- Bootstrap --}}
     <link rel="stylesheet"
           href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
 
+    {{-- Bootstrap Icons --}}
+    <link rel="stylesheet"
+          href="{{ asset('assets/icons/bootstrap-icons.css') }}">
+
+    {{-- SweetAlert2 --}}
+    <link rel="stylesheet"
+          href="{{ asset('assets/vendor/sweetalert2/sweetalert2.css') }}">
+
+    {{-- Custom CSS --}}
     <link rel="stylesheet"
           href="{{ asset('assets/css/style.css') }}">
 
 </head>
 
-<body class="bg-body-tertiary">
+<body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
 
-<div class="container">
+    <div class="container">
 
-<a class="navbar-brand fw-bold"
-href="{{ route('home') }}">
+        <a class="navbar-brand fw-bold"
+           href="{{ route('home') }}">
 
-Praktikum Web 2
+            <i class="bi bi-mortarboard-fill me-2"></i>
 
-</a>
+            Praktikum Web 2
 
-<button
-class="navbar-toggler"
-type="button"
-data-bs-toggle="collapse"
-data-bs-target="#navbarNav">
+        </a>
 
-<span class="navbar-toggler-icon"></span>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
 
-</button>
+            <span class="navbar-toggler-icon"></span>
 
-<div
-class="collapse navbar-collapse"
-id="navbarNav">
+        </button>
 
-<ul class="navbar-nav me-auto">
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
 
-@if(Auth::check())
+            @auth
 
-<li class="nav-item">
+            <ul class="navbar-nav me-auto">
 
-<a class="nav-link"
-href="{{ route('home') }}">
+                <li class="nav-item">
 
-Dashboard
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-bold' : '' }}"
+                       href="{{ route('home') }}">
 
-</a>
+                        <i class="bi bi-house-door me-1"></i>
 
-</li>
+                        Dashboard
 
-<li class="nav-item">
+                    </a>
 
-<a class="nav-link"
-href="{{ route('mahasiswa.index') }}">
+                </li>
 
-Mahasiswa
+                <li class="nav-item">
 
-</a>
+                    <a class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active fw-bold' : '' }}"
+                       href="#">
 
-</li>
+                        <i class="bi bi-people me-1"></i>
 
-<li class="nav-item">
+                        Mahasiswa
 
-<a class="nav-link"
-href="{{ route('nilai.index') }}">
+                    </a>
 
-Nilai
+                </li>
 
-</a>
+                <li class="nav-item">
 
-</li>
+                    <a class="nav-link {{ request()->routeIs('nilai.*') ? 'active fw-bold' : '' }}"
+                       href="#">
 
-@endif
+                        <i class="bi bi-journal-check me-1"></i>
 
-</ul>
+                        Nilai
 
-<ul class="navbar-nav">
+                    </a>
 
-@if(Auth::check())
+                </li>
 
-<li class="nav-item dropdown">
+            </ul>
 
-<a
-class="nav-link dropdown-toggle"
-href="#"
-role="button"
-data-bs-toggle="dropdown">
+            <ul class="navbar-nav">
 
-{{ Auth::user()->name }}
+                <li class="nav-item dropdown">
 
-</a>
+                    <a class="nav-link dropdown-toggle d-flex align-items-center"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
 
-<ul class="dropdown-menu dropdown-menu-end">
+                        @if(Auth::user()->photo)
 
-<li>
+                            <img
+                                src="{{ asset('storage/profile/'.Auth::user()->photo) }}"
+                                width="36"
+                                height="36"
+                                class="rounded-circle border border-2 border-white me-2"
+                                style="object-fit:cover;">
 
-<a class="dropdown-item"
-href="{{ route('profile') }}">
+                        @else
 
-Profile
+                            <img
+                                src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=ffffff&color=0d6efd&size=64"
+                                width="36"
+                                height="36"
+                                class="rounded-circle border border-2 border-white me-2">
 
-</a>
+                        @endif
 
-</li>
+                        {{ Auth::user()->name }}
 
-<li>
+                    </a>
 
-<hr class="dropdown-divider">
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
 
-</li>
+                        <li>
 
-<li>
+                            <h6 class="dropdown-header">
 
-<form action="{{ route('logout') }}"
-method="POST">
+                                {{ Auth::user()->email }}
 
-@csrf
+                            </h6>
 
-<button
-class="dropdown-item text-danger">
+                        </li>
 
-Logout
+                        <li>
 
-</button>
+                            <a class="dropdown-item"
+                               href="{{ route('profile') }}">
 
-</form>
+                                <i class="bi bi-person-circle me-2"></i>
 
-</li>
+                                Profile
 
-</ul>
+                            </a>
 
-</li>
+                        </li>
 
-@endif
+                        <li><hr class="dropdown-divider"></li>
 
-</ul>
+                        <li>
 
-</div>
+                            <form action="{{ route('logout') }}"
+                                  method="POST">
 
-</div>
+                                @csrf
+
+                                <button
+                                    class="dropdown-item text-danger">
+
+                                    <i class="bi bi-box-arrow-right me-2"></i>
+
+                                    Logout
+
+                                </button>
+
+                            </form>
+
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+            @endauth
+
+        </div>
+
+    </div>
 
 </nav>
 
 <div class="container py-4">
 
-@if(session('success'))
+    @if(session('success'))
 
-<div class="alert alert-success">
+    <script>
 
-{{ session('success') }}
+        document.addEventListener('DOMContentLoaded',function(){
 
-</div>
+            showSuccess("{{ session('success') }}");
 
-@endif
+        });
 
-@if($errors->any())
+    </script>
 
-<div class="alert alert-danger">
+    @endif
 
-<ul class="mb-0">
+    @if(session('error'))
 
-@foreach($errors->all() as $error)
+    <script>
 
-<li>{{ $error }}</li>
+        document.addEventListener('DOMContentLoaded',function(){
 
-@endforeach
+            showError("{{ session('error') }}");
 
-</ul>
+        });
 
-</div>
+    </script>
 
-@endif
+    @endif
 
-@yield('content')
+    @yield('content')
 
 </div>
 
 <script src="{{ asset('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
+<script src="{{ asset('assets/vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
+
+<script src="{{ asset('assets/js/app.js') }}"></script>
+
 <script src="{{ asset('assets/js/script.js') }}"></script>
+
+@stack('scripts')
 
 </body>
 
